@@ -45,6 +45,7 @@ build/
 dist/
 DerivedData/
 xcuserdata/
+/Honkshool.xcodeproj/xcshareddata/xcodecloud/manifest.json
 *.xcuserstate
 *.xcarchive
 *.ipa
