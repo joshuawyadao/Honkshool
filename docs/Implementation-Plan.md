@@ -13,12 +13,12 @@ Prepare a signed Honkshool Release archive and a repeatable internal TestFlight 
 - [x] Configure Xcode export for TestFlight Internal Only with automatic signing and keep signed artifacts and credentials private.
 - [x] Add portable regressions for version consistency, packaged privacy declarations, and internal-only export. Run the focused tests and `./scripts/verify-repository.sh`.
 - [x] Run the iOS 26.5 simulator unit tests. 233 passed and five physical-device tests skipped.
-- [ ] Verify the final simulator UI result. The full suite is running at the upload checkpoint.
+- [x] Verify the final simulator UI result. 57 UI tests passed and one device-only test skipped. Across both suites, 290 tests passed, six skipped, and none failed.
 - [x] Archive Release for generic iOS, inspect version propagation, app and widget signatures, icon, audio, and privacy payload, and identify any Apple account or provisioning blockers.
 - [x] Confirm a separate unsigned Release build propagates version and build overrides to both targets.
 - [x] Document first upload, subsequent builds, and safe iPhone installation in a TestFlight guide linked from README, the documentation index, Getting Started, Development, and Privacy.
 - [x] Create the Honkshool app record and upload 1.0 (1) through Organizer with TestFlight Internal Only selected. Xcode reported no upload warnings or errors.
-- [ ] Confirm processing and add only the owner to the internal tester group. App Store Connect sign-in is required to verify access and send the invitation.
+- [x] Confirm processing and assign the build to the Owner internal group with manual distribution. App Store Connect showed Testing, one build, and one invited tester. The invitation arrived. Installation and physical acceptance remain unverified.
 - [x] Check the branch diff and all 83 repository tests before saving. Keep archives, credentials, and logs private.
 
 ## Open questions
