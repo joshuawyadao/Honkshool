@@ -55,6 +55,7 @@
 		190000000000000000000003 /* PreparedAmbienceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000003 /* PreparedAmbienceTests.swift */; };
 		190000000000000000000004 /* NapAmbiencePlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000004 /* NapAmbiencePlayerTests.swift */; };
 		1B0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1C0000000000000000000001 /* Assets.xcassets */; };
+		1B0000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1C0000000000000000000002 /* PrivacyInfo.xcprivacy */; };
 		1D0000000000000000000001 /* RestDesign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0000000000000000000002 /* RestDesign.swift */; };
 		1D0000000000000000000003 /* RestShellUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0000000000000000000004 /* RestShellUITests.swift */; };
 		1F0000000000000000000102 /* AccessibilityRefreshUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0000000000000000000202 /* AccessibilityRefreshUITests.swift */; };
@@ -164,6 +165,7 @@
 		1A0000000000000000000003 /* PreparedAmbienceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HonkshoolTests/PreparedAmbienceTests.swift; sourceTree = SOURCE_ROOT; };
 		1A0000000000000000000004 /* NapAmbiencePlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HonkshoolTests/NapAmbiencePlayerTests.swift; sourceTree = SOURCE_ROOT; };
 		1C0000000000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1C0000000000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1D0000000000000000000002 /* RestDesign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Honkshool/App/RestDesign.swift; sourceTree = SOURCE_ROOT; };
 		1D0000000000000000000004 /* RestShellUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HonkshoolUITests/RestShellUITests.swift; sourceTree = SOURCE_ROOT; };
 		1F0000000000000000000202 /* AccessibilityRefreshUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HonkshoolUITests/AccessibilityRefreshUITests.swift; sourceTree = SOURCE_ROOT; };
@@ -326,6 +328,7 @@
 			isa = PBXGroup;
 			children = (
 				1C0000000000000000000001 /* Assets.xcassets */,
+				1C0000000000000000000002 /* PrivacyInfo.xcprivacy */,
 				A20000000000000000000007 /* Info.plist */,
 				F20000000000000000000004 /* GentleRain.wav */,
 				F20000000000000000000005 /* GentleRain-Provenance.json */,
@@ -486,6 +489,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1B0000000000000000000001 /* Assets.xcassets in Resources */,
+				1B0000000000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 				F10000000000000000000004 /* GentleRain.wav in Resources */,
 				F10000000000000000000005 /* GentleRain-Provenance.json in Resources */,
 				F10000000000000000000006 /* Turning-Fuel-Into-Motion-George.wav in Resources */,
@@ -644,12 +648,14 @@
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -679,14 +685,17 @@
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -695,13 +704,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Honkshool/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.joshuawyadao.Honkshool;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -718,12 +725,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Honkshool/Resources/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.joshuawyadao.Honkshool;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -770,13 +775,11 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HonkshoolAlarmWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Honkshool Alarm";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.joshuawyadao.Honkshool.AlarmWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -791,13 +794,11 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HonkshoolAlarmWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Honkshool Alarm";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.joshuawyadao.Honkshool.AlarmWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;

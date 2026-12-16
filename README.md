@@ -10,7 +10,7 @@ Honkshool is an early-stage iPhone app for calm, uninterrupted factual narration
 
 The app opens on **Rest**, with **History** nearby and the experimental **Feasibility Lab** under **Settings → Advanced**. Its interface follows the approved [Quiet curiosity design language](docs/Design-Language.md). A Nap Plan uses a reviewed fixed route and deadline; an optional system wake alarm is scheduled and verified separately from audio. Silence is the default and fallback. Runs save verified narration checkpoints locally; rain and silence create no narration history. Reopening never starts audio automatically.
 
-> **Project status:** Feasibility spike plus an early Nap Plan playback flow; there is no supported release. This repository provides source code for contributors and willing testers. Installation currently requires a Mac and Xcode; there is no public App Store or TestFlight installation path documented here.
+> **Project status:** Feasibility spike plus an early Nap Plan playback flow; there is no supported release. Contributors can build from source with Xcode. The owner can use [internal TestFlight](docs/TestFlight.md) for iPhone installs and updates. There is no public beta or App Store listing.
 
 [Set up the prototype](docs/Getting-Started.md) · [Use the app](docs/User-Guide.md) · [Troubleshooting](docs/Troubleshooting.md) · [All documentation](docs/README.md)
 
@@ -90,7 +90,7 @@ Audio is intended to end at the fixed deadline even when no alarm is requested. 
 
 ## Try it or contribute
 
-You need **Xcode 26.6 or newer with compatible iOS platform support**. The app targets **iOS 26 or newer**. A simulator is enough to explore the UI; a signed build on an iPhone is needed for real audio and alarm evaluation.
+Building from source requires **Xcode 26.6 or newer with compatible iOS platform support**. The app targets **iOS 26 or newer**. A simulator is enough to explore the UI; a signed build on an iPhone is needed for real audio and alarm evaluation.
 
 ```sh
 git clone https://github.com/joshuawyadao/Honkshool.git

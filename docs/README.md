@@ -7,6 +7,7 @@ Honkshool is an experimental iPhone app with source installation and a small off
 | Guide | Use it for |
 | --- | --- |
 | [Getting started](Getting-Started.md) | Requirements, simulator launch, private signing, and installing a development build |
+| [Internal TestFlight](TestFlight.md) | Install the owner's beta, prepare the next signed archive, and manage access |
 | [User guide](User-Guide.md) | Rest and History tabs, plan review and start, audio/alarm controls, and recovery |
 | [Troubleshooting](Troubleshooting.md) | Installation, expired plans, permission failures, audio, and history problems |
 | [Privacy and local data](Privacy.md) | Stored data, system permissions, backups, and current deletion/export limits |

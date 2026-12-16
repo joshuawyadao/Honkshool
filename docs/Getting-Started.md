@@ -2,7 +2,7 @@
 
 [Documentation index](README.md) · [User guide](User-Guide.md) · [Troubleshooting](Troubleshooting.md)
 
-Honkshool is an experimental source app. There is no supported release or documented public App Store/TestFlight installation path. These instructions let a contributor or willing tester build it in Xcode. They do not establish that a particular phone, audio route, or alarm setup has passed acceptance.
+Honkshool is experimental. There is no supported release or public beta. The owner can [install an internal TestFlight build](TestFlight.md#install-on-an-iphone) without connecting the phone to Xcode. The instructions below cover building from source. Device, audio route, and alarm acceptance remain separate checks.
 
 ## What you need
 
@@ -10,7 +10,8 @@ Honkshool is an experimental source app. There is no supported release or docume
 | --- | --- |
 | Read or change documentation; run repository checks | Git, a shell, and Python 3; no iPhone or Apple account |
 | Build and explore the app in Simulator | A Mac that runs Xcode 26.6 or newer, with compatible iOS platform and simulator components installed |
-| Run on your iPhone | The above, an iPhone on iOS 26 or newer, and an Apple development team available in Xcode for signing |
+| Run a development build on your iPhone | The above, an iPhone on iOS 26 or newer, and an Apple development team available in Xcode for signing |
+| Install the owner's internal beta | An iPhone on iOS 26 or newer, TestFlight, and access to an active build through the internal group |
 
 The deployment target is iOS 26.0. The documented toolchain baseline is Xcode 26.6; a newer phone OS may need newer Xcode/device support. Simulator tests cannot establish real alarm audibility, Lock Screen controls, or headphone behavior.
 

@@ -24,6 +24,14 @@ An alarm-enabled **Start resting** requests AlarmKit authorization when needed. 
 
 Background audio and Lock Screen media controls use iOS media services. There is no microphone permission request in this implementation. Account credentials used by Xcode to sign a development build are development setup, not a Honkshool sign-in.
 
+## Distribution declarations
+
+The app's [privacy manifest](../Honkshool/Resources/PrivacyInfo.xcprivacy) declares no tracking or data collection. It uses [Apple’s reason CA92.1](https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype) for app-only `UserDefaults` access, including Rest defaults, welcome state, and alarm references. The alarm widget does not share those preferences.
+
+The current build checks bundled audio integrity using SHA-256 from Apple's CryptoKit. It includes no custom encryption or third-party cryptographic library. The [app plist](../Honkshool/Resources/Info.plist) sets `ITSAppUsesNonExemptEncryption` to false. Recheck [Apple’s encryption guidance](https://developer.apple.com/help/app-store-connect/reference/app-information/export-compliance-documentation-for-encryption/) and the privacy manifest when adding dependencies, changing data access, or introducing network services.
+
+For [internal beta builds](TestFlight.md), Apple’s [TestFlight service](https://testflight.apple.com/) handles invitations, usage and crash metrics, and feedback separately from Honkshool’s local listening history. Review screenshots and feedback for personal information before sharing.
+
 ## Retention, removal, and reset limits
 
 Earlier attempts remain when you replay a session. Relaunching does not erase history or restart audio. Rain and silence do not create narration history. A failed history store remains visible for retry; the app does not silently replace it with a fresh empty one.
