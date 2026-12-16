@@ -20,7 +20,21 @@ Use this path to install Honkshool on the owner's iPhone without a cable or an X
 
 Apple documents [internal testers and build assignment](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/). The internal-only setting blocks external testing and public release for that build. Group membership determines who can actually install it. The [pending device and accessibility checks](UX-Review-Acceptance.md#pending-validation-register) remain open for an unsupervised trial.
 
+## Automatic uploads from main
+
+In App Store Connect, open **Xcode Cloud → Honkshool → Workflows → Main to TestFlight**. Apple stores the workflow separately from the GitHub Actions checks. A change to any file on `main` starts a build, including a documentation-only merge. Feature branch pushes and pull requests do not automatically upload builds. Keep auto-cancellation off to retain successive merges.
+
+1. Check **Builds** for the merged commit. The **Archive** action should use the shared **Honkshool** iOS scheme and **TestFlight (Internal Testing Only)** distribution.
+2. Check the TestFlight internal post-action targets only **Owner**. Verify membership before adding anyone to this group. After processing, confirm the build under **TestFlight → Owner → Builds**.
+3. On the phone, accept the invitation once. Enable automatic updates in TestFlight or choose **Update** when a new build appears.
+
+If a build fails, check the failed action's logs and look for an existing TestFlight upload before retrying. Choose `main` when using **Start Build**. The manual picker also allows other branches, and a successful manual run distributes its selected branch to Owner.
+
+Cloud numbers builds sequentially. After a manual upload, check **Settings → Build Number** in Xcode Cloud and advance the next number above any already uploaded build if necessary. To pause uploads, deactivate the workflow and check for builds already in progress.
+
 ## Prepare the next build
+
+Use these manual steps only when Cloud distribution is unavailable.
 
 Use an Apple Developer Program team with [upload access](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) and configure [private signing](Getting-Started.md#install-a-development-build-on-an-iphone) for both targets. The shared scheme archives **Release** for a generic iOS device. No phone connection is needed.
 
