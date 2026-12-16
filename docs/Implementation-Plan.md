@@ -12,11 +12,14 @@ Prepare a signed Honkshool Release archive and a repeatable internal TestFlight 
 - [x] Package an app privacy manifest for local preferences and record the current use of system hashing for audio integrity.
 - [x] Configure Xcode export for TestFlight Internal Only with automatic signing and keep signed artifacts and credentials private.
 - [x] Add portable regressions for version consistency, packaged privacy declarations, and internal-only export. Run the focused tests and `./scripts/verify-repository.sh`.
-- [ ] Run the iOS simulator suite and record any device-only skips or failures.
+- [x] Run the iOS 26.5 simulator unit tests. 233 passed and five physical-device tests skipped.
+- [ ] Verify the final simulator UI result. The full suite is running at the upload checkpoint.
 - [x] Archive Release for generic iOS, inspect version propagation, app and widget signatures, icon, audio, and privacy payload, and identify any Apple account or provisioning blockers.
-- [ ] Document first upload, subsequent builds, and safe iPhone installation in a TestFlight guide linked from README, the documentation index, Getting Started, Development, and Privacy.
-- [ ] Use the owner's authorization to create the app record if needed, upload for internal testing, and make the build available only to the owner where access permits.
-- [ ] Verify the final diff, save the branch, and report archive, Apple processing, and invitation status separately.
+- [x] Confirm a separate unsigned Release build propagates version and build overrides to both targets.
+- [x] Document first upload, subsequent builds, and safe iPhone installation in a TestFlight guide linked from README, the documentation index, Getting Started, Development, and Privacy.
+- [x] Create the Honkshool app record and upload 1.0 (1) through Organizer with TestFlight Internal Only selected. Xcode reported no upload warnings or errors.
+- [ ] Confirm processing and add only the owner to the internal tester group. App Store Connect sign-in is required to verify access and send the invitation.
+- [x] Check the branch diff and all 83 repository tests before saving. Keep archives, credentials, and logs private.
 
 ## Open questions
 - None

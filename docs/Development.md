@@ -6,7 +6,9 @@ This guide is for contributors working on Honkshool's source and repository docu
 
 The portable repository gate needs a POSIX shell, Python 3, and Git; it has no third-party Python runtime dependencies. Building and running the iOS app requires a Mac with Xcode 26.6 or newer with compatible iOS platform support, an installed iOS 26-or-newer simulator, and the shared `Honkshool` scheme. See [Getting started](Getting-Started.md) for setup and simulator selection.
 
-The repository includes [Config/Local.xcconfig.example](../Config/Local.xcconfig.example). Copy it to ignored `Config/Local.xcconfig` and supply your own Apple development team only when a signed physical-device build needs it. Never commit personal signing settings, certificates, provisioning profiles, or device diagnostics. The shared [signing configuration](../Config/Signing.xcconfig) has no team value.
+The repository includes [Config/Local.xcconfig.example](../Config/Local.xcconfig.example). For a signed device build or archive, copy it to ignored `Config/Local.xcconfig` if needed and supply your Apple development team. Never commit personal signing settings, certificates, provisioning profiles, or device diagnostics. The shared [signing configuration](../Config/Signing.xcconfig) has no team value.
+
+For Release archives, build numbering, internal-only uploads, and iPhone updates, follow [Internal TestFlight](TestFlight.md). The normal repository and simulator checks never upload a build.
 
 ## Source map
 
