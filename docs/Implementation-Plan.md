@@ -1,20 +1,25 @@
 # Plan
 
-Make Honkshool easier to verify and hand off by connecting contributor guidance to the existing test, device and release evidence.
+Prepare a signed Honkshool Release archive and a repeatable internal TestFlight path so the owner can install beta builds on an iPhone.
 
 ## Scope
-- In: Agent and contributor navigation, review checklist, change-specific verification, recovery guidance and focused guide regressions in the existing repository gate.
-- Out: App, resources, signing, workflow and CI policy changes, edits to other branches, publication and distribution.
+- In: App and widget versioning, privacy and encryption metadata, internal-only distribution settings, archive verification, installation guidance, and owner-only Apple delivery, including creating the Honkshool app record if needed.
+- Out: Public distribution, external testers, account agreements, changes to playback or alarm behavior, direct phone installation, and claims of device or accessibility acceptance.
 
 ## Action items
-- [ ] Check the base, pending changes, current docs and unmodified repository tests.
-- [ ] Add focused tests for guide navigation, including the physical acceptance anchors and the real CI classifier on review paths.
-- [ ] Link the existing status, design, architecture, verification and decision records from AGENTS.md, CONTRIBUTING.md and docs/README.md.
-- [ ] Add docs/Verification.md and update the PR template with evidence, review, privacy, device limits, release effects and recovery.
-- [ ] Retain this checklist in docs/Verification-Plan.md and restore the prior task plan to avoid overlapping pending work.
-- [ ] Run targeted tests, ./scripts/verify-repository.sh, link and whitespace checks, and classify the committed changes.
-- [ ] Check an isolated simulator and unsigned build where available. Distinguish missing hardware evidence from automated results.
-- [ ] Compare pending branch conflicts before and after and review the final local diff before any publication.
+- [x] Review the shared scheme, targets, local signing setup, resource packaging, publication tests, and Apple distribution requirements against Getting Started, Development, Privacy, and UX Review Acceptance.
+- [x] Connect the app plist and generated widget plist to shared version and build settings without changing bundle IDs or the iOS deployment target.
+- [x] Package an app privacy manifest for local preferences and record the current use of system hashing for audio integrity.
+- [x] Configure Xcode export for TestFlight Internal Only with automatic signing and keep signed artifacts and credentials private.
+- [x] Add portable regressions for version consistency, packaged privacy declarations, and internal-only export. Run the focused tests and `./scripts/verify-repository.sh`.
+- [x] Run the iOS 26.5 simulator unit tests. 233 passed and five physical-device tests skipped.
+- [x] Verify the final simulator UI result. 57 UI tests passed and one device-only test skipped. Across both suites, 290 tests passed, six skipped, and none failed.
+- [x] Archive Release for generic iOS, inspect version propagation, app and widget signatures, icon, audio, and privacy payload, and identify any Apple account or provisioning blockers.
+- [x] Confirm a separate unsigned Release build propagates version and build overrides to both targets.
+- [x] Document first upload, subsequent builds, and safe iPhone installation in a TestFlight guide linked from README, the documentation index, Getting Started, Development, and Privacy.
+- [x] Create the Honkshool app record and upload 1.0 (1) through Organizer with TestFlight Internal Only selected. Xcode reported no upload warnings or errors.
+- [x] Confirm processing and assign the build to the Owner internal group with manual distribution. App Store Connect showed Testing, one build, and one invited tester. The invitation arrived. Installation and physical acceptance remain unverified.
+- [x] Check the branch diff and all 83 repository tests before saving. Keep archives, credentials, and logs private.
 
 ## Open questions
 - None
