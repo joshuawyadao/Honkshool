@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       run_ios: ${{ steps.classify.outputs.run_ios }}
+      run_audio: ${{ steps.classify.outputs.run_audio }}
 
     steps:
       - name: Check out repository
@@ -80,6 +81,16 @@ jobs:
           printf 'DEVELOPER_DIR=%s\nHONKSHOOL_XCODE_PATH=%s\n' \
             "$developer_dir" "$developer_dir" >> "$GITHUB_ENV"
           DEVELOPER_DIR="$developer_dir" xcodebuild -version
+
+      - name: Set up Python for audio dependency verification
+        if: matrix.key == 'unit' && needs.verify.outputs.run_audio == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Verify audio dependencies
+        if: matrix.key == 'unit' && needs.verify.outputs.run_audio == 'true'
+        run: ./scripts/verify-audio-environment.sh
 
       - name: Provision owned iOS simulator
         id: simulator

@@ -77,7 +77,9 @@ The provenance records the observed render, not a promise of byte-identical outp
 
 For future renders on macOS arm64 with CPython 3.11, use the complete, hash-pinned [preparation requirements](../tools/audio/requirements-macos-arm64-py311.txt). The recorded historical provenance above identifies the environment that produced the bundled audio; it is not the installation recipe for new renders.
 
-Transformers changes from `4.57.6` to `5.10.1` to address the [save_pretrained path traversal advisory](https://github.com/advisories/GHSA-xrqw-3rrv-vx5w), patched upstream in 5.10.0. PyPI withdrew 5.10.0, so this recipe uses the next available patch. Kokoro/Misaki, Torch, spaCy, NumPy, the voice, model revision and synthesis settings retain their recorded versions/settings. Transitive dependencies are captured from the newly resolved environment; this is a fix for the cited advisory, not a claim that all dependencies are free of vulnerabilities.
+Use Transformers `5.25.0` for the [serving advisory](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6). Preparation uses local inference and the iOS app plays bundled WAVs. The previous `5.10.1` lock addressed the [save_pretrained advisory](https://github.com/advisories/GHSA-xrqw-3rrv-vx5w). Updating Transformers alone leaves incompatible Hub and Tokenizers requirements. The new lock selects Hub `2.4.0`, Tokenizers `0.23.3`, Kernels and their dependencies while keeping Kokoro, Torch and the model and voice inputs fixed.
+
+Run [`./scripts/verify-audio-environment.sh`](../scripts/verify-audio-environment.sh) to check an update. It installs the hashed distributions in a disposable environment, runs `pip check` and imports the preparation APIs offline. The [macOS unit job](Development.md#ci) runs this same check for affected changes. Rendering remains a separate check with verified assets.
 
 Create a new temporary environment instead of modifying an existing preparation environment:
 
@@ -91,7 +93,7 @@ python3.11 -m venv "$honkshool_tools_dir/venv"
 
 Use that environment's Python for the renderer commands above. Installation requires network access; rendering uses the local verified cache offline. The requirements select macOS arm64/CPython 3.11 distributions and are not a cross-platform lock. Other platforms need their own resolved hashes and render validation. The tokenizer wheel is included by its official release URL. Model assets remain separately pinned and checked by the renderer.
 
-Validation on 2026-11-09 used CPython 3.11 on macOS arm64: dependency consistency and a hash-required clean resolution passed. A complete offline Turning Fuel Into Motion render passed the renderer's text/chunk, finite PCM, duration, level and zero-clipping checks. Its 727.625-second WAV SHA-256 was `7117b18ce10e45844b6eba29936370131290baf30131b71cf2b01d5999847f37`, identical to the existing bundled master. This establishes compatibility for that session on this environment, not all platforms or catalog inputs.
+The November 9, 2026 validation covered Transformers `5.10.1`. The December 21, 2026 check with `5.25.0` passed a clean hash-required installation, `pip check` and offline imports on macOS arm64 with CPython 3.11. A fresh offline Turning Fuel Into Motion render matched the bundled WAV byte for byte (727.625 seconds, 13 paragraphs, zero clipped samples). The only provenance differences were the output filename and dependency versions. This evidence applies to that session and environment.
 
 Before publishing any newly generated audio, run `./scripts/verify-repository.sh`, compare text/chunk order, finite PCM, zero clipping, duration and levels, and obtain listening acceptance. Keep the existing bundled WAVs and historical provenance as the rollback boundary. Package installation and imports alone do not establish synthesis compatibility or listening acceptance.
 

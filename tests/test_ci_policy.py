@@ -142,6 +142,43 @@ class CIPolicyTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0)
         self.assertIn("run_ios=true", result.stdout)
+        self.assertIn("run_audio=true", result.stdout)
+
+    def test_audio_selection_uses_same_diff_for_additions_edits_and_deletes(self):
+        paths = ("tools/audio/requirements.txt",
+                 "scripts/verify-audio-environment.sh",
+                 "scripts/prepare-kokoro-narration.py",
+                 ".github/workflows/ci.yml",
+                 "scripts/ci-policy.py")
+        for name in paths:
+            with self.subTest(name=name):
+                self.write(name, "first\n")
+                added = self.commit()
+                self.assertEqual(policy.classify_entries(
+                    policy.changed_entries(self.root, self.base, added)), (True, True))
+                self.base = added
+                self.write(name, "second\n")
+                edited = self.commit()
+                self.assertEqual(policy.classify_entries(
+                    policy.changed_entries(self.root, self.base, edited)), (True, True))
+                self.base = edited
+                (self.root / name).unlink()
+                deleted = self.commit()
+                self.assertEqual(policy.classify_entries(
+                    policy.changed_entries(self.root, self.base, deleted)), (True, True))
+                self.base = deleted
+
+    def test_unrelated_changes_do_not_select_audio(self):
+        for name, expected_ios in (("docs/guide.md", False),
+                                   ("App.swift", True),
+                                   ("tests/test_ci_policy.py", True)):
+            with self.subTest(name=name):
+                self.write(name, "changed\n")
+                head = self.commit()
+                self.assertEqual(policy.classify_entries(
+                    policy.changed_entries(self.root, self.base, head)),
+                    (expected_ios, False))
+                self.base = head
 
     def test_classifier_publishes_exact_boolean_output(self):
         self.write("docs/guide.md", "guide\n")
@@ -154,7 +191,20 @@ class CIPolicyTests(unittest.TestCase):
             cwd=self.root, env=env, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(output.read_text(), "run_ios=false\n")
+        self.assertEqual(output.read_text(), "run_ios=false\nrun_audio=false\n")
+
+    def test_classifier_publishes_audio_selection(self):
+        self.write("tools/audio/requirements.txt", "pinned\n")
+        head = self.commit()
+        output = self.root / "github-output"
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), "classify", "--event", "pull_request",
+             "--base", self.base, "--head", head],
+            cwd=self.root, env=dict(os.environ, GITHUB_OUTPUT=str(output)),
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(output.read_text(), "run_ios=true\nrun_audio=true\n")
 
     def test_push_classifies_merged_changes_and_keeps_documentation_policy(self):
         self.write("docs/guide.md", "documentation update\n")
@@ -167,7 +217,7 @@ class CIPolicyTests(unittest.TestCase):
             cwd=self.root, env=env, capture_output=True, text=True, check=False,
         )
         self.assertEqual(docs.returncode, 0)
-        self.assertEqual(output.read_text(), "run_ios=false\n")
+        self.assertEqual(output.read_text(), "run_ios=false\nrun_audio=false\n")
 
         self.base = docs_head
         self.write("App.swift", "merged code update\n")
@@ -179,7 +229,7 @@ class CIPolicyTests(unittest.TestCase):
             cwd=self.root, env=env, capture_output=True, text=True, check=False,
         )
         self.assertEqual(code.returncode, 0)
-        self.assertEqual(output.read_text(), "run_ios=true\n")
+        self.assertEqual(output.read_text(), "run_ios=true\nrun_audio=false\n")
 
     def test_classifier_error_does_not_publish_output(self):
         output = self.root / "github-output"
