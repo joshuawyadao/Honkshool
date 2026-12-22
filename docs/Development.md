@@ -8,7 +8,7 @@ The portable repository gate needs a POSIX shell, Python 3, and Git; it has no t
 
 The repository includes [Config/Local.xcconfig.example](../Config/Local.xcconfig.example). For a signed device build or archive, copy it to ignored `Config/Local.xcconfig` if needed and supply your Apple development team. Never commit personal signing settings, certificates, provisioning profiles, or device diagnostics. The shared [signing configuration](../Config/Signing.xcconfig) has no team value.
 
-For Release archives, build numbering, internal-only uploads, and iPhone updates, follow [Internal TestFlight](TestFlight.md). The normal repository and simulator checks never upload a build.
+GitHub checks validate pull requests. Xcode Cloud handles [internal TestFlight distribution](TestFlight.md#automatic-uploads-from-main) separately on changes to `main`. Keep the shared scheme in Git. Xcode's generated Cloud manifest identifies the connected product and stays local.
 
 ## Source map
 

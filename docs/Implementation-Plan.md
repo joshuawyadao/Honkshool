@@ -1,25 +1,19 @@
 # Plan
 
-Prepare a signed Honkshool Release archive and a repeatable internal TestFlight path so the owner can install beta builds on an iPhone.
+Use Xcode Cloud to send successful Honkshool archives from main to the owner's internal TestFlight group.
 
 ## Scope
-- In: App and widget versioning, privacy and encryption metadata, internal-only distribution settings, archive verification, installation guidance, and owner-only Apple delivery, including creating the Honkshool app record if needed.
-- Out: Public distribution, external testers, account agreements, changes to playback or alarm behavior, direct phone installation, and claims of device or accessibility acceptance.
+- In: Honkshool Cloud setup, private distribution, local metadata and operating notes.
+- Out: External testers, App Store release, changes to the app or required GitHub checks.
 
 ## Action items
-- [x] Review the shared scheme, targets, local signing setup, resource packaging, publication tests, and Apple distribution requirements against Getting Started, Development, Privacy, and UX Review Acceptance.
-- [x] Connect the app plist and generated widget plist to shared version and build settings without changing bundle IDs or the iOS deployment target.
-- [x] Package an app privacy manifest for local preferences and record the current use of system hashing for audio integrity.
-- [x] Configure Xcode export for TestFlight Internal Only with automatic signing and keep signed artifacts and credentials private.
-- [x] Add portable regressions for version consistency, packaged privacy declarations, and internal-only export. Run the focused tests and `./scripts/verify-repository.sh`.
-- [x] Run the iOS 26.5 simulator unit tests. 233 passed and five physical-device tests skipped.
-- [x] Verify the final simulator UI result. 57 UI tests passed and one device-only test skipped. Across both suites, 290 tests passed, six skipped, and none failed.
-- [x] Archive Release for generic iOS, inspect version propagation, app and widget signatures, icon, audio, and privacy payload, and identify any Apple account or provisioning blockers.
-- [x] Confirm a separate unsigned Release build propagates version and build overrides to both targets.
-- [x] Document first upload, subsequent builds, and safe iPhone installation in a TestFlight guide linked from README, the documentation index, Getting Started, Development, and Privacy.
-- [x] Create the Honkshool app record and upload 1.0 (1) through Organizer with TestFlight Internal Only selected. Xcode reported no upload warnings or errors.
-- [x] Confirm processing and assign the build to the Owner internal group with manual distribution. App Store Connect showed Testing, one build, and one invited tester. The invitation arrived. Installation and physical acceptance remain unverified.
-- [x] Check the branch diff and all 83 repository tests before saving. Keep archives, credentials, and logs private.
+- [x] Check the shared scheme, CI workflow and docs/TestFlight.md.
+- [x] Connect only Honkshool and advance Cloud numbering beyond build 1.
+- [x] Verify the main branch trigger, internal archive and owner-only group in Apple’s workflow editor.
+- [x] Verify a cloud build against main and check TestFlight processing on f930506. Manual run 3 passed archive and internal testing. TestFlight lists 1.0 (3) as Testing for Owner. The saved automatic trigger awaits the next main push.
+- [x] Document the workflow and recovery in docs/TestFlight.md and docs/Development.md.
+- [x] Keep generated cloud identifiers local and run tests/test_testflight.py and scripts/verify-repository.sh. Validate server-side behavior directly since repository tests cannot exercise Apple’s workflow.
+- [x] Save the documentation branch without altering protected main.
 
 ## Open questions
 - None
