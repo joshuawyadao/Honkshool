@@ -66,14 +66,27 @@ def is_document(path: str) -> bool:
 
 
 def needs_ios(root: Path, base: str, head: str) -> bool:
-    for path, old_mode, new_mode in changed_entries(root, base, head):
+    return classify_entries(changed_entries(root, base, head))[0]
+
+
+def classify_entries(entries: list[tuple[str, str, str]]) -> tuple[bool, bool]:
+    run_ios = False
+    run_audio = False
+    for path, old_mode, new_mode in entries:
+        if (path.startswith("tools/audio/") or path in (
+            "scripts/verify-audio-environment.sh",
+            "scripts/prepare-kokoro-narration.py",
+            "scripts/ci-policy.py",
+            ".github/workflows/ci.yml",
+        )):
+            run_audio = True
         if not is_document(path):
-            return True
+            run_ios = True
         # The absent side of an add or deletion is 000000. Executables and
         # symlinks can change CI behavior even when their names look like docs.
         if any(mode not in ("000000", "100644") for mode in (old_mode, new_mode)):
-            return True
-    return False
+            run_ios = True
+    return run_ios, run_audio
 
 
 def gate(verify: str, ios: str, run_ios: str) -> bool:
@@ -103,13 +116,15 @@ def main() -> int:
         return 1
 
     try:
-        selected = (True if args.event == "workflow_dispatch" else
-                    needs_ios(Path.cwd(), args.base, args.head))
-        value = "true" if selected else "false"
-        print(f"run_ios={value}")
+        run_ios, run_audio = ((True, True) if args.event == "workflow_dispatch" else
+                              classify_entries(changed_entries(Path.cwd(), args.base, args.head)))
+        ios_value = "true" if run_ios else "false"
+        audio_value = "true" if run_audio else "false"
+        print(f"run_ios={ios_value}")
+        print(f"run_audio={audio_value}")
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-                output.write(f"run_ios={value}\n")
+                output.write(f"run_ios={ios_value}\nrun_audio={audio_value}\n")
         return 0
     except (PolicyError, OSError) as error:
         print(f"CI classification failed: {error}", file=sys.stderr)

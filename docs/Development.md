@@ -93,6 +93,8 @@ Physical-device cases are separately gated and skipped in ordinary simulator run
 
 ### CI
 
+The macOS unit lane runs [audio environment verification](Audio-Preparation.md#patched-preparation-environment) before simulator setup when the diff touches `tools/audio/`, the narration renderer, its environment verifier, `scripts/ci-policy.py` or the CI workflow. Manual dispatch also selects this check. A failed installation, inconsistent dependency or failed offline import stops the unit lane and blocks CI Verify. CI does not render or publish narration.
+
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) defines three job groups for non-draft pull requests, pushes to `main`, and manual `workflow_dispatch` runs:
 
 | Check | Work |
