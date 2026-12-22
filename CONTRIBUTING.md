@@ -13,6 +13,8 @@ Honkshool is an experimental iPhone app with no supported release. Start with th
 
 ## Development workflow
 
+Use the [verification guide](docs/Verification.md) to select checks, record remaining device work and plan recovery. The [agent guide](AGENTS.md) maps project decisions and review responsibilities.
+
 1. Fork or clone the repository and create a descriptive branch from `main`.
 2. Add or update focused tests when executable behavior changes.
 3. Update the relevant [documentation](docs/README.md) when behavior, architecture, data handling, operations, installation, or supported environments change.
@@ -31,6 +33,7 @@ Honkshool is an experimental iPhone app with no supported release. Start with th
    The [feasibility spike guide](docs/Feasibility-Spike.md) documents destination overrides, completed physical acceptance, and when to repeat affected locked-screen audio, hardware-routing, or AlarmKit checks. Simulator success is not physical-device acceptance evidence.
 
 5. Describe the user-visible outcome, privacy and security implications, verification performed, any check you could not run, and known limitations in the pull request.
+6. Request independent review of the current revision. Resolve blocking findings and discussions, explain any deferrals and repeat affected checks after changes. Keep `main` release-ready through a pull request with passing **CI Verify** and explicit maintainer approval. Never push directly to `main`.
 
 ## Public-data rules
 

@@ -49,6 +49,18 @@ class CIPolicyTests(unittest.TestCase):
         self.write("docs/guide/scene.svg", "<svg/>\n")
         self.check(False)
 
+    def test_review_paths_select_the_documented_scope_individually(self):
+        for name, expected in (("docs/Verification.md", False),
+                               ("CONTRIBUTING.md", False),
+                               ("AGENTS.md", True),
+                               (".github/pull_request_template.md", True),
+                               ("tests/test_review_guides.py", True)):
+            with self.subTest(name=name):
+                self.write(name, "review\n")
+                head = self.commit()
+                self.assertEqual(policy.needs_ios(self.root, self.base, head), expected)
+                self.base = head
+
     def test_docs_delete_is_docs_only(self):
         self.write("docs/old.md", "old\n")
         self.base = self.commit()

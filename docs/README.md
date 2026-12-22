@@ -19,6 +19,8 @@ Honkshool is an experimental iPhone app with source installation and a small off
 | Guide | Owns |
 | --- | --- |
 | [Contributing](../CONTRIBUTING.md) | Contribution workflow and public-data expectations |
+| [Agent guide](../AGENTS.md) | Source navigation, specialist review and worktree boundaries |
+| [Verification and recovery](Verification.md) | Check selection, manual acceptance, evidence for merge and release consequences |
 | [Development](Development.md) | Source/script map, verification commands, test boundaries, and CI |
 | [Architecture](Architecture.md) | Module ownership, dependency direction, and platform seams |
 | [Project and interview reference](Project-Catchup.md) | Plain-English stack and nap walkthrough, recorded narration choices, and clearly labeled future delivery options |
